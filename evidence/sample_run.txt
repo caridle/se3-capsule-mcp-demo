@@ -1,0 +1,41 @@
+cargo run -- --input "我想把上周买的那双运动鞋退了"
+
+capsules:
+- order_query@0.1.0 Query order info by item name
+- return_policy@0.1.0 Decide return eligibility based on policy and order info
+{
+  "input": "我想把上周买的那双运动鞋退了",
+  "intent": {
+    "action": "process_return",
+    "slots": {
+      "item": "运动鞋"
+    },
+    "constraints": [
+      "no_sensitive"
+    ]
+  },
+  "trace": [
+    {
+      "capsule": "order_query",
+      "ok": true,
+      "data": {
+        "days_since_delivery": 9,
+        "order_id": "2025-1120",
+        "status": "delivered"
+      },
+      "violations": []
+    },
+    {
+      "capsule": "return_policy",
+      "ok": true,
+      "data": {
+        "eligible": true,
+        "reason": "vip exception",
+        "shipping_label": "SF123456"
+      },
+      "violations": []
+    }
+  ],
+  "final_reply": "退货申请已提交，运单号：SF123456"
+}
+

@@ -1,0 +1,9 @@
+/target
+**/*.rs.bk
+.env
+.env.*
+*.log
+*.tmp
+Thumbs.db
+Desktop.ini
+

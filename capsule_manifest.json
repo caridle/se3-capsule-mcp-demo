@@ -1,0 +1,17 @@
+{
+  "capsules": [
+    {
+      "name": "order_query",
+      "version": "0.1.0",
+      "tags": ["demo", "ecommerce"],
+      "description": "Query order info by item name"
+    },
+    {
+      "name": "return_policy",
+      "version": "0.1.0",
+      "tags": ["demo", "ecommerce"],
+      "description": "Decide return eligibility based on policy and order info"
+    }
+  ]
+}
+
